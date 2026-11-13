@@ -37,7 +37,7 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    ports: ["127.0.0.1:3000:3000"]
+    ports: ["127.0.0.1:${LUME_WEB_PORT:-3000}:3000"]
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}

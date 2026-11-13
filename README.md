@@ -2,7 +2,7 @@
 
 Radar de oportunidades para estudantes: reúne resultados de fontes selecionadas e ajuda a descobrir experiências, programas e caminhos de carreira. Este é um protótipo acadêmico em construção, ainda sem cadastro pessoal nem verificação automática de elegibilidade.
 
-A visão do produto e a pesquisa sobre fontes estão em [docs/produto/visao-e-fontes.md](docs/produto/visao-e-fontes.md), e as fases e os critérios de entrega em [docs/planejamento/plano-desenvolvimento.md](docs/planejamento/plano-desenvolvimento.md). A [proposta anterior do Horizon](docs/arquitetura/horizon-proposta.md) registra o contexto histórico; a arquitetura atual do Lume está descrita abaixo. O [índice de documentação](docs/README.md) reúne os demais materiais.
+A visão do produto e a pesquisa sobre fontes estão em [docs/produto/visao-e-fontes.md](docs/produto/visao-e-fontes.md), e as fases e os critérios de entrega em [docs/planejamento/plano-desenvolvimento.md](docs/planejamento/plano-desenvolvimento.md). A [arquitetura atual](docs/arquitetura/README.md) reúne o diagrama, os componentes, os fluxos e as limitações. O [índice de documentação](docs/README.md) reúne os demais materiais.
 
 ## Como executar o projeto completo
 
@@ -47,6 +47,8 @@ O primeiro comando constrói as imagens da aplicação e inicia todos os seis se
 
 As portas web, Grafana e Prometheus são publicadas apenas em localhost; elas precisam estar livres. O Grafana usa a senha inicial na criação do volume: mudar `GRAFANA_PASSWORD` depois não redefine automaticamente uma senha já armazenada.
 
+Se a porta 3000 já estiver em uso, escolha outra porta para a web: por exemplo, `LUME_WEB_PORT=3002 docker compose up -d --build` e acesse `http://localhost:3002`. No PowerShell, execute antes `$env:LUME_WEB_PORT = "3002"` e depois `docker compose up -d --build`.
+
 ### 3. Fazer a primeira busca
 
 1. Abra o Lume e, no fim da página, expanda **Sobre as fontes e atualizações**.
@@ -77,8 +79,6 @@ docker compose up -d
 Após atualizar o código, use `docker compose up -d --build` novamente. Os dados do PostgreSQL, do Redis e do Grafana ficam em volumes; `docker compose down` os preserva. O esquema do PostgreSQL é inicializado quando o volume é criado. O comando `docker compose down -v` também apaga esses volumes e seus dados.
 
 Se algum serviço não subir, confira `docker compose ps` e `docker compose logs NOME_DO_SERVIÇO`; verifique também se o Docker está iniciado e se as portas 3000, 3001 e 9090 não estão ocupadas.
-
-Na seção **Sobre as fontes e atualizações** da interface, escolha **Demonstração** para dados fictícios ou **HackHQ** para consultar a fonte pública. A fonte real depende de rede, formato e disponibilidade de terceiros; status, elegibilidade, bolsas e prazo devem ser conferidos no organizador. A data do evento não é data limite de inscrição. A coleta atual é manual, não agendada. A lista traz até 200 oportunidades.
 
 ## Demonstração da fila
 
