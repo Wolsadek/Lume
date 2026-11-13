@@ -1,0 +1,36 @@
+{
+  "title": "Webinar como arrumar o Linkedin para vagas internacionais",
+  "source_url": "https://www.youtube.com/watch?v=TbCs-9KX0X4",
+  "video_id": "TbCs-9KX0X4",
+  "video_duration_seconds": 4011,
+  "retrieved_at": "2026-09-13T17:45:08.014596+00:00",
+  "caption_language": "pt",
+  "caption_kind": "asr",
+  "caption_track": "pt-orig",
+  "text_segment_count": 2836,
+  "first_segment_start_ms": 3399,
+  "last_segment_start_ms": 4009599,
+  "video_or_audio_downloaded": false,
+  "extraction_method": "yt-dlp: legendas automaticas originais em portugues, formato JSON3. Texto com timestamps e SRT derivados dos segmentos nao vazios. No SRT, o fim de cada segmento foi limitado ao inicio do proximo para evitar sobreposicao.",
+  "analysis_method": "Leitura da transcricao das falas; frames, slides e QR codes nao analisados. Notas por tema com timestamps aproximados. Sugestoes para Lorenzo separadas do resumo do workshop.",
+  "verification": "2836 segmentos de texto, timestamps em ordem, transcricao comparada integralmente com os eventos JSON3. Legendas automaticas nao revisadas contra o audio. Afirmações de mercado, algoritmo, visto e impostos nao verificadas externamente.",
+  "sha256": {
+    "captions.pt-orig.json3": "401fec32f724e8b3716598d16dab1d26cd0bbfc403796a6a09aafa13b220347f",
+    "transcript.txt": "efce26a1f045ea4cb208ffc82362997115b863027f980e0b3d85d6a160c8e80d",
+    "captions.srt": "12788dca6971f9a0e7ba77d1361173740f895b2dd49fd0e9ec3688d2e1b8f3f1",
+    "notes.md": "2e772dd56965ab10fb737b9d302451b8743fe3f3ebf87b389667d8b693d90593",
+    "next-steps.md": "4a9f6197f141916f77744c99d6340cd1593fbb72887400213dea641bf7b6b4c6"
+  },
+  "follow_up_verifications": [
+    {
+      "verified_at": "2026-09-13T17:52:18.399478+00:00",
+      "item": "Extensao citada em 54:50; legenda Lip Frog",
+      "identified_name": "International Jobs by Leapfrog",
+      "sources": [
+        "https://leapfrog.works/",
+        "https://chromewebstore.google.com/detail/international-jobs-by-lea/cebjkdeabhiafpmbhjlbnpkpclomjgko",
+        "https://pt.linkedin.com/posts/lucas-renan-galindo-lourenco_j%C3%A1-conhece-essa-extens%C3%A3o-do-chrome-que-mostra-activity-7328072267098161152-FRsQ"
+      ]
+    }
+  ]
+}

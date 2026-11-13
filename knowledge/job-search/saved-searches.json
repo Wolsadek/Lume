@@ -1,0 +1,152 @@
+{
+  "registered_at": "2026-09-13T18:14:19.638329+00:00",
+  "source": "Consultas e links compartilhados pelo usuario em 13/09/2026; mensagens coladas datadas de 11/09/2026.",
+  "google_searches": [
+    {
+      "id": "join-internship-software-development",
+      "label": "JOIN: internship Software Development",
+      "query": "site:join.com/companies \"Internship\" \"Remote\" \"Software Development\"",
+      "origin": "user_shared",
+      "track": "software-web",
+      "geography": "unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%22Internship%22+%22Remote%22+%22Software+Development%22"
+    },
+    {
+      "id": "join-internship-frontend",
+      "label": "JOIN: internship Frontend",
+      "query": "site:join.com/companies \"Internship\" \"Remote\" \"Frontend\"",
+      "origin": "user_shared",
+      "track": "software-web",
+      "geography": "unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%22Internship%22+%22Remote%22+%22Frontend%22"
+    },
+    {
+      "id": "join-internship-web-development",
+      "label": "JOIN: internship Web Development",
+      "query": "site:join.com/companies \"Internship\" \"Remote\" \"Web Development\"",
+      "origin": "user_shared",
+      "track": "software-web",
+      "geography": "unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%22Internship%22+%22Remote%22+%22Web+Development%22"
+    },
+    {
+      "id": "join-internship-javascript",
+      "label": "JOIN: internship JavaScript",
+      "query": "site:join.com/companies \"Internship\" \"Remote\" \"JavaScript\"",
+      "origin": "user_shared",
+      "track": "software-web",
+      "geography": "unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%22Internship%22+%22Remote%22+%22JavaScript%22"
+    },
+    {
+      "id": "join-internship-react",
+      "label": "JOIN: internship React",
+      "query": "site:join.com/companies \"Internship\" \"Remote\" \"React\"",
+      "origin": "user_shared",
+      "track": "software-web",
+      "geography": "unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%22Internship%22+%22Remote%22+%22React%22"
+    },
+    {
+      "id": "join-internship-vue",
+      "label": "JOIN: internship Vue",
+      "query": "site:join.com/companies \"Internship\" \"Remote\" \"Vue\"",
+      "origin": "user_shared",
+      "track": "software-web",
+      "geography": "unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%22Internship%22+%22Remote%22+%22Vue%22"
+    },
+    {
+      "id": "join-internship-typescript",
+      "label": "JOIN: internship TypeScript",
+      "query": "site:join.com/companies \"Internship\" \"Remote\" \"TypeScript\"",
+      "origin": "user_shared",
+      "track": "software-web",
+      "geography": "unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%22Internship%22+%22Remote%22+%22TypeScript%22"
+    },
+    {
+      "id": "join-software-expanded",
+      "label": "JOIN: software/frontend ampliada",
+      "query": "site:join.com/companies (\"Internship\" OR \"Intern\" OR \"Working Student\" OR \"Mandatory Internship\") (\"Remote\" OR \"Remote Europe\" OR \"Remote (Germany)\") (\"Software Development\" OR \"Software Engineer\" OR \"Frontend\" OR \"Front-End\" OR \"Web Development\" OR \"Web Developer\" OR \"JavaScript\" OR \"TypeScript\" OR \"React\" OR \"Vue\")",
+      "origin": "user_shared",
+      "track": "software-web",
+      "geography": "europe_or_unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%28%22Internship%22+OR+%22Intern%22+OR+%22Working+Student%22+OR+%22Mandatory+Internship%22%29+%28%22Remote%22+OR+%22Remote+Europe%22+OR+%22Remote+%28Germany%29%22%29+%28%22Software+Development%22+OR+%22Software+Engineer%22+OR+%22Frontend%22+OR+%22Front-End%22+OR+%22Web+Development%22+OR+%22Web+Developer%22+OR+%22JavaScript%22+OR+%22TypeScript%22+OR+%22React%22+OR+%22Vue%22%29"
+    },
+    {
+      "id": "join-data-expanded",
+      "label": "JOIN: data/AI/automação",
+      "query": "site:join.com/companies (\"Internship\" OR \"Intern\" OR \"Working Student\") (\"Remote\" OR \"Remote Europe\" OR \"Remote (Germany)\") (\"Data\" OR \"Data Analyst\" OR \"Data Science\" OR \"AI\" OR \"Machine Learning\" OR \"Automation\" OR \"Python\" OR \"n8n\" OR \"Zapier\")",
+      "origin": "user_shared",
+      "track": "data-ai-automation",
+      "geography": "europe_or_unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%28%22Internship%22+OR+%22Intern%22+OR+%22Working+Student%22%29+%28%22Remote%22+OR+%22Remote+Europe%22+OR+%22Remote+%28Germany%29%22%29+%28%22Data%22+OR+%22Data+Analyst%22+OR+%22Data+Science%22+OR+%22AI%22+OR+%22Machine+Learning%22+OR+%22Automation%22+OR+%22Python%22+OR+%22n8n%22+OR+%22Zapier%22%29"
+    },
+    {
+      "id": "join-europe",
+      "label": "JOIN: Alemanha/Europa",
+      "query": "site:join.com/companies (\"Internship\" OR \"Intern\" OR \"Working Student\" OR \"Mandatory Internship\") (\"Germany\" OR \"Remote Germany\" OR \"Remote Europe\" OR \"Berlin\" OR \"Hamburg\" OR \"Munich\") (\"Software\" OR \"Frontend\" OR \"Web Development\" OR \"JavaScript\" OR \"Data\" OR \"AI\")",
+      "origin": "user_shared",
+      "track": "europe",
+      "geography": "europe_or_unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%28%22Internship%22+OR+%22Intern%22+OR+%22Working+Student%22+OR+%22Mandatory+Internship%22%29+%28%22Germany%22+OR+%22Remote+Germany%22+OR+%22Remote+Europe%22+OR+%22Berlin%22+OR+%22Hamburg%22+OR+%22Munich%22%29+%28%22Software%22+OR+%22Frontend%22+OR+%22Web+Development%22+OR+%22JavaScript%22+OR+%22Data%22+OR+%22AI%22%29"
+    },
+    {
+      "id": "join-main-shared",
+      "label": "JOIN: busca principal compartilhada",
+      "query": "site:join.com/companies (\"Internship\" OR \"Intern\" OR \"Working Student\") (\"Remote\" OR \"Remote Europe\") (\"Software\" OR \"Frontend\" OR \"Web Development\" OR \"JavaScript\" OR \"TypeScript\" OR \"React\" OR \"Vue\" OR \"Data\" OR \"AI\" OR \"Python\")",
+      "origin": "user_shared",
+      "track": "mixed",
+      "geography": "europe_or_unknown",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%28%22Internship%22+OR+%22Intern%22+OR+%22Working+Student%22%29+%28%22Remote%22+OR+%22Remote+Europe%22%29+%28%22Software%22+OR+%22Frontend%22+OR+%22Web+Development%22+OR+%22JavaScript%22+OR+%22TypeScript%22+OR+%22React%22+OR+%22Vue%22+OR+%22Data%22+OR+%22AI%22+OR+%22Python%22%29"
+    },
+    {
+      "id": "software-junior-latam",
+      "label": "Software júnior — LATAM",
+      "query": "\"junior software engineer\" \"remote\" \"LATAM\"",
+      "origin": "assistant_proposal",
+      "track": "software-web",
+      "geography": "latam_or_brazil",
+      "url": "https://www.google.com/search?q=%22junior+software+engineer%22+%22remote%22+%22LATAM%22"
+    },
+    {
+      "id": "frontend-junior-brazil",
+      "label": "Frontend júnior — Brasil",
+      "query": "\"junior frontend\" \"remote\" \"Brazil\"",
+      "origin": "assistant_proposal",
+      "track": "software-web",
+      "geography": "latam_or_brazil",
+      "url": "https://www.google.com/search?q=%22junior+frontend%22+%22remote%22+%22Brazil%22"
+    },
+    {
+      "id": "join-intern-latam",
+      "label": "JOIN estágio — LATAM",
+      "query": "site:join.com/companies \"Internship\" \"Remote\" \"LATAM\"",
+      "origin": "assistant_proposal",
+      "track": "software-web",
+      "geography": "latam_or_brazil",
+      "url": "https://www.google.com/search?q=site%3Ajoin.com%2Fcompanies+%22Internship%22+%22Remote%22+%22LATAM%22"
+    },
+    {
+      "id": "automation-junior-latam",
+      "label": "Automação júnior — LATAM",
+      "query": "\"automation\" \"junior\" \"remote\" \"LATAM\"",
+      "origin": "assistant_proposal",
+      "track": "data-ai-automation",
+      "geography": "latam_or_brazil",
+      "url": "https://www.google.com/search?q=%22automation%22+%22junior%22+%22remote%22+%22LATAM%22"
+    }
+  ],
+  "linkedin_searches": [
+    {
+      "id": "linkedin-usd-latam",
+      "label": "USD — LATAM — últimas 24 horas",
+      "origin": "user_shared",
+      "original_url": "https://www.linkedin.com/jobs/search/?currentJobId=3839330908&f_TPR=r86400&geoId=91000011&keywords=usd%20NOT%20crossover%20NOT%20nous%20NOT%20listopro&location=Latin%20America&origin=JOB_SEARCH_PAGE_SEARCH_BUTTON&refresh=true&sortBy=R&spellCorrectionEnabled=true",
+      "url": "https://www.linkedin.com/jobs/search/?f_TPR=r86400&geoId=91000011&keywords=usd+NOT+crossover+NOT+nous+NOT+listopro&location=Latin+America&sortBy=R",
+      "notes": "A pagina acessivel mostrou Past 24 hours. Link simplificado remove selecao de vaga e parametros de navegacao. Sem filtro de junior/estagio ou remoto confirmado na URL; USD nao comprova salario nem elegibilidade."
+    }
+  ],
+  "verification": "Consultas preservadas como material de busca. Nao garantem vagas ativas, remuneracao ou elegibilidade. Interesse em uma tecnologia nao e evidencia de dominio no perfil."
+}

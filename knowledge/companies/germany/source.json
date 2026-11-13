@@ -1,0 +1,26 @@
+{
+  "title": "Alemanha.xlsx",
+  "tab": "Companies",
+  "source_url": "https://docs.google.com/spreadsheets/d/1lxucImOXZO6Pp9MDmq_i9hdI2lmvBO--/edit?gid=1398006448#gid=1398006448",
+  "retrieval_url": "https://docs.google.com/spreadsheets/d/1lxucImOXZO6Pp9MDmq_i9hdI2lmvBO--/gviz/tq?gid=1398006448&tqx=out%3Ajson",
+  "retrieved_at": "2026-09-13T17:25:41.219114+00:00",
+  "company_count": 259,
+  "columns": [
+    "Company",
+    "Industry",
+    "Place",
+    "Visa / Relocation Support",
+    "Career Page",
+    "Linkedin Page",
+    "Glassdoor",
+    "Kununu",
+    "Added",
+    "Updated"
+  ],
+  "html_records_compared": 99,
+  "verification": "Registros da tabela HTML comparados com a consulta: todos iguais. 259 registros recebidos com status ok. Politicas e links das empresas nao verificados.",
+  "source_updated_values": {
+    "novembro 2024": 259
+  },
+  "csv_sha256": "28e5c8986902a4c8816a32a4fc2f9b422d6b117cf8c0257c534b5afc22a48a10"
+}

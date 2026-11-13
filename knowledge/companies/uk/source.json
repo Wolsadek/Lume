@@ -1,0 +1,50 @@
+{
+  "title": "UK.xlsx",
+  "tab": "UK.xlsx",
+  "source_url": "https://docs.google.com/spreadsheets/d/1N5uK5t9ps0sSqQ_qI0NkWm5m4McXxz5p/edit?gid=800060537#gid=800060537",
+  "retrieval_url": "https://docs.google.com/spreadsheets/d/1N5uK5t9ps0sSqQ_qI0NkWm5m4McXxz5p/gviz/tq?gid=800060537&headers=1&tqx=out%3Ajson",
+  "retrieved_at": "2026-09-13T17:30:00.033051+00:00",
+  "record_count": 123795,
+  "distinct_organisation_names_trimmed": 109954,
+  "columns": [
+    "Organisation Name",
+    "Town/City",
+    "County",
+    "Type & Rating",
+    "Route"
+  ],
+  "html_records_compared": 99,
+  "verification": "Registros da pagina HTML coincidem com o inicio da consulta em todas as 5 colunas, desconsiderando espacos nas extremidades apenas na comparacao. Valores originais preservados no CSV. 123795 registros recebidos com status ok. Licencas e vagas atuais nao verificadas.",
+  "source_updated_at": null,
+  "route_counts": {
+    "Skilled Worker": 105329,
+    "Creative Worker": 1523,
+    "Global Business Mobility: Senior or Specialist Worker": 9863,
+    "Tier 2 Ministers of Religion": 1654,
+    "Global Business Mobility: UK Expansion Worker": 459,
+    "Global Business Mobility: Graduate Trainee": 602,
+    "International Sportsperson": 1284,
+    "Charity Worker": 1341,
+    "Religious Worker": 1263,
+    "Government Authorised Exchange": 235,
+    "Seasonal Worker": 6,
+    "International Agreement": 134,
+    "Global Business Mobility: Service Supplier": 28,
+    "Scale-up": 66,
+    "Global Business Mobility: Secondment Worker": 6,
+    "Intra Company Transfers (ICT)": 1,
+    "Intra-company Routes": 1
+  },
+  "rating_counts": {
+    "Worker (A rating)": 118344,
+    "Temporary Worker (A rating)": 5063,
+    "Worker (UK Expansion Worker: Provisional)": 159,
+    "Worker (B rating)": 16,
+    "Worker (A (SME+))": 68,
+    "Temporary Worker (A (SME+))": 51,
+    "Worker (A (Premium))": 76,
+    "Temporary Worker (A (Premium))": 17,
+    "Temporary Worker (B rating)": 1
+  },
+  "csv_sha256": "78b71676daef1cb123489e87fda3a11157da8e6451d003cca018b37f33adc5b2"
+}

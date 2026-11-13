@@ -1,0 +1,24 @@
+{
+  "title": "Empresas que casos de sucesso trabalham",
+  "tab": "Página1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1yeQgNUbwGz2LjOTTNRHCrX9-JKFopx006Gg2p8CEXrw/edit?gid=0#gid=0",
+  "retrieval_url": "https://docs.google.com/spreadsheets/d/1yeQgNUbwGz2LjOTTNRHCrX9-JKFopx006Gg2p8CEXrw/gviz/tq?gid=0&headers=1&tqx=out%3Ajson",
+  "retrieved_at": "2026-09-13T17:36:46.613950+00:00",
+  "record_count": 103,
+  "distinct_source_names": 96,
+  "columns": [
+    "EMPRESA",
+    "REMOTO/MIGROU",
+    "PAÍS"
+  ],
+  "html_records_compared": 98,
+  "mode_counts": {
+    "Migrou": 34,
+    "Remoto": 69
+  },
+  "missing_country_count": 63,
+  "unknown_name_count": 3,
+  "source_updated_at": null,
+  "verification": "Registros recuperaveis do HTML comparados com o inicio da consulta: iguais nas 3 colunas, ignorando espacos nas extremidades apenas na comparacao. CSV relido integralmente e comparado com a consulta. Relatos e politicas atuais nao verificados.",
+  "csv_sha256": "a9226a20fc71d63bfb2b5d404eddb667c8c22bf5ed22a5b10e095aabcb379a81"
+}

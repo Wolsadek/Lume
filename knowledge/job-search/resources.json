@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-09-13T18:14:19.638329+00:00",
+  "verification_scope": "Acesso as paginas e conteudo publico; sem login, candidatura ou verificacao de salarios.",
+  "resources": [
+    {
+      "name": "JOIN",
+      "url": "https://join.com/companies",
+      "kind": "job_source",
+      "assessment": "Busca por anuncios de empresas. Conferir pais aceito, matricula, lingua, remuneracao e vigencia por anuncio."
+    },
+    {
+      "name": "VanHack",
+      "url": "https://vanhack.com/dashboard",
+      "current_entry_url": "https://app.vanhack.com/",
+      "public_source": "https://vanhack.com/",
+      "kind": "job_platform",
+      "assessment": "Dashboard redireciona para app.vanhack.com. Site publico tem Jobs e Move to Canada e destaca contratacoes senior. Vagas especificas e adequacao para estagio nao conferidas."
+    },
+    {
+      "name": "BairesDev",
+      "url": "https://applicants.bairesdev.com/home",
+      "kind": "applicant_portal",
+      "assessment": "Portal abre como aplicacao JavaScript; nao foi possivel conferir vagas ou salarios. Comentario sobre remuneracao e relato compartilhado, nao dado validado."
+    },
+    {
+      "name": "Nortal",
+      "url": "https://nortal.com/",
+      "careers_url": "https://careers.nortal.com/",
+      "kind": "company",
+      "assessment": "Site e pagina de carreira acessiveis; contem acesso a LATAM. Elegibilidade e senioridade dependem da vaga."
+    },
+    {
+      "name": "Nearsure",
+      "url": "https://info.nearsure.com/techs",
+      "kind": "company_legacy_page",
+      "related_company": "Nortal",
+      "verification_source": "https://nortal.com/news/news-library/nearsure-rebrands-to-nortal",
+      "assessment": "Pagina antiga ainda acessivel, direcionada a Senior Developer e descreve trabalho remoto com desenvolvedores LATAM. Rebranding para Nortal confirmado na fonte oficial; tratar como marca relacionada para evitar duplicacao."
+    },
+    {
+      "name": "International Jobs by Leapfrog",
+      "url": "https://leapfrog.works/",
+      "extension_url": "https://chromewebstore.google.com/detail/international-jobs-by-lea/cebjkdeabhiafpmbhjlbnpkpclomjgko",
+      "kind": "research_extension",
+      "assessment": "Referencia do workshop ja confirmada; sinal de historico de contratacao no Brasil, sem garantia para toda vaga."
+    },
+    {
+      "name": "Interview coder open source",
+      "url": "https://github.com/Ornithopter-pilot/interview-coder-withoupaywall-opensource",
+      "current_url": "https://github.com/j4wg/interview-coder-withoupaywall-opensource",
+      "kind": "interview_reference",
+      "assessment": "Link redireciona para j4wg. README descreve capturas, geracao de solucoes e janela oculta. Guardado como referencia; proposta para Horizon e treino de entrevistas e revisao, sem integracao nesta etapa."
+    }
+  ]
+}

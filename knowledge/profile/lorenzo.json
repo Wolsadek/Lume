@@ -1,0 +1,34 @@
+{
+  "name": "Lorenzo Concato Jesien",
+  "linkedin_url": "https://www.linkedin.com/in/lorenzo-concato-jesien/",
+  "recorded_at": "2026-09-13T18:14:19.638329+00:00",
+  "facts_reported_by_user": {
+    "employment_context": "Estagio na Dell, informado anteriormente pelo usuario; nao reverificado nesta mensagem.",
+    "linkedin_updated": true,
+    "networking_routine": "Ainda nao executa os contatos diarios mencionados no workshop."
+  },
+  "public_profile_access": {
+    "status": "blocked",
+    "http_status": 999,
+    "reviewed": false
+  },
+  "followers": null,
+  "connections": null,
+  "english_level": null,
+  "confirmed_skills": [],
+  "search_interests": [
+    "software",
+    "frontend",
+    "web",
+    "data",
+    "AI",
+    "automation"
+  ],
+  "primary_search_priority": "pending_user_input",
+  "network_goal_from_workshop": {
+    "value": 1500,
+    "unit": "connections_or_followers_as_stated_in_workshop",
+    "platform_requirement_verified": false
+  },
+  "notes": "Interesses de busca nao confirmam habilidades. Seguidores e conexoes devem ser medidos separadamente e nao somados. A frase eu trabalho nessa agora nas referencias compartilhadas sobre Nortal nao foi usada para substituir o contexto de estagio na Dell."
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Espanha.pdf",
+  "source_url": "https://drive.google.com/file/d/1N6cnoQLeNdH4D3HfGCj2Lug9t0P_Vrug/view",
+  "folder_url": "https://drive.google.com/drive/folders/1MdquxgpErb2bPHG15tLbF1oA1LAv4qWB",
+  "retrieved_at": "2026-09-13T17:37:16.359512+00:00",
+  "page_count": 2,
+  "source_line_count": 54,
+  "lines_by_page": {
+    "1": 46,
+    "2": 8
+  },
+  "original_pdf_downloaded": false,
+  "extraction_method": "Transcricao visual das duas paginas PNG disponibilizadas pelo visualizador do Drive; imagens preservadas para conferencia. Download do PDF original negado pela fonte.",
+  "ambiguous_source_lines": [
+    "Quonto",
+    "Citryx",
+    "N26King (Activision Blizzard)",
+    "eDreamsPWC",
+    "ProfileOxigent",
+    "DCX"
+  ],
+  "source_updated_at": null,
+  "verification": "Grafias e linhas preservadas conforme as imagens, sem corrigir nomes ou dividir possiveis nomes concatenados. Politicas das empresas nao verificadas.",
+  "csv_sha256": "cfbc524ad9878bb7f74e27e97172fe29f292156f08a40024247aa6d3cb7cd4f8",
+  "preview_sha256": {
+    "previews/page-1.png": "c78e92f67abcee5ca2940e1b8ed16a71e982e760e1f030c38a99592119db9a21",
+    "previews/page-2.png": "04caae39aa755fbe19b8ce6e710359bf94b8c046a026b580c008119d264a7bdd"
+  }
+}
