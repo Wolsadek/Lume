@@ -2,7 +2,7 @@
 
 Radar de oportunidades para estudantes: reúne resultados de fontes selecionadas e ajuda a descobrir experiências, programas e caminhos de carreira. Este é um protótipo acadêmico em construção, ainda sem cadastro pessoal nem verificação automática de elegibilidade.
 
-A visão do produto e a pesquisa sobre fontes estão em [docs/produto/visao-e-fontes.md](docs/produto/visao-e-fontes.md). O plano e os critérios de entrega estão em [docs/planejamento/plano-desenvolvimento.md](docs/planejamento/plano-desenvolvimento.md). A proposta técnica e o contexto do Horizon estão em [docs/arquitetura/horizon-proposta.md](docs/arquitetura/horizon-proposta.md). O [índice de documentação](docs/README.md) reúne os demais materiais.
+A visão do produto e a pesquisa sobre fontes estão em [docs/produto/visao-e-fontes.md](docs/produto/visao-e-fontes.md), e as fases e os critérios de entrega em [docs/planejamento/plano-desenvolvimento.md](docs/planejamento/plano-desenvolvimento.md). A [proposta anterior do Horizon](docs/arquitetura/horizon-proposta.md) registra o contexto histórico; a arquitetura atual do Lume está descrita abaixo. O [índice de documentação](docs/README.md) reúne os demais materiais.
 
 ## Como executar
 
@@ -21,7 +21,7 @@ Se a instalação usar o executável separado, use `docker-compose` no lugar de 
 
 Os serviços são publicados somente em localhost. As credenciais do exemplo são apenas para desenvolvimento; não publique esta configuração. O esquema é inicializado quando o volume do PostgreSQL é criado. O comando `docker compose down` para os contêineres preservando os volumes.
 
-Na interface, escolha **Demonstração** para dados fictícios ou **HackHQ** para consultar a fonte pública. A fonte real depende de rede, formato e disponibilidade de terceiros; status, elegibilidade, bolsas e prazo devem ser conferidos no organizador. A data do evento não é data limite de inscrição. A coleta atual é manual, não agendada. A lista traz até 200 oportunidades.
+Na seção **Sobre as fontes e atualizações** da interface, escolha **Demonstração** para dados fictícios ou **HackHQ** para consultar a fonte pública. A fonte real depende de rede, formato e disponibilidade de terceiros; status, elegibilidade, bolsas e prazo devem ser conferidos no organizador. A data do evento não é data limite de inscrição. A coleta atual é manual, não agendada. A lista traz até 200 oportunidades.
 
 ## Demonstração da fila
 
@@ -35,13 +35,30 @@ A reentrega e a unicidade são limitadas à identidade fornecida pela mesma font
 
 ## Arquitetura e limites
 
+O diagrama representa o ambiente local implementado com Docker Compose:
+
+```mermaid
+flowchart LR
+  U[Pessoa usuária] --> W[Next.js: interface e API]
+  W -->|catálogo e execuções| DB[(PostgreSQL)]
+  W -->|solicita coleta| Q[Redis + BullMQ]
+  Q -->|entrega tarefa| C[Worker de coleta]
+  C -->|consulta| F[HackHQ ou dados de demonstração]
+  C -->|envia resultado à API interna| W
+  P[Prometheus] -->|consulta métricas| W
+  G[Grafana] -->|consulta métricas| P
+  W -.->|análise de currículo opcional| O[Ollama configurado fora do Compose]
+```
+
+Ao solicitar uma busca, a API registra a execução e a enfileira. O worker consulta a fonte, envia os resultados para a API interna e o catálogo é atualizado no PostgreSQL. A identificação por fonte impede duplicar registros da mesma fonte na repetição da coleta. O worker registra eventos de início, conclusão e erro com o identificador da execução.
+
 Next.js reúne frontend e API do catálogo. Um serviço worker separado consome coletas do Redis/BullMQ e envia resultados para a API interna; PostgreSQL persiste catálogo e execuções. O Prometheus coleta as métricas da API e o Grafana exibe o dashboard provisionado. O Redis usa AOF e volume, sem prometer durabilidade absoluta. Não há autenticação de usuários, agendamento ou verificação automática do site oficial nesta fase. O quiz armazena preferências somente no navegador e filtra por tipo/online de forma limitada. O token interno é apenas uma barreira de desenvolvimento, não um sistema completo de segurança. A auditoria de dependências identificou avisos no Next.js/PostCSS; atualizar e validar a stack antes de qualquer exposição pública.
 
 Compose numa única máquina não fornece alta disponibilidade. A fase 4 deve documentar alternativas com réplicas de aplicação e worker, banco e fila com failover, backups e testes. Precisamos confirmar com o professor se Compose atende à exigência de IaC e se a divisão web + coletor atende à definição de microsserviços da disciplina.
 
 ### Para que servem Prometheus e Grafana?
 
-O Prometheus consulta e guarda medições do sistema ao longo do tempo, como o número de coletas e o tamanho da fila. O Grafana consulta essas medições e as transforma em gráficos. Na demonstração, eles permitem acompanhar uma busca enquanto o worker está parado e observar o processamento depois que ele volta. Eles monitoram o funcionamento do Lume; não fazem a busca de oportunidades nem substituem os logs para investigar erros.
+O Prometheus consulta a API web e guarda medições ao longo do tempo: quantidade de tarefas por estado na fila, execuções por estado e total de oportunidades. O Grafana consulta essas medições e as transforma em gráficos. Na demonstração, eles permitem acompanhar uma busca enquanto o worker está parado e observar o processamento depois que ele volta. Eles monitoram o funcionamento do Lume; não fazem a busca de oportunidades nem substituem os logs para investigar erros. Métricas de duração e de itens novos ou repetidos ainda precisam ser implementadas.
 
 ## Conhecimento migrado
 

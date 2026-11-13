@@ -2,7 +2,7 @@
 
 Os documentos estão separados pelo papel que cumprem no projeto:
 
-- [Arquitetura](arquitetura/horizon-proposta.md): contexto técnico e proposta de serviços.
+- [Arquitetura atual](../README.md#arquitetura-e-limites): serviços e fluxo implementados no Lume. A [proposta do Horizon](arquitetura/horizon-proposta.md) conserva o contexto histórico.
 - [Produto](produto/visao-e-fontes.md): visão atual, jornada e mapa inicial de fontes.
 - [Direção anterior do produto](produto/direcao.md): proposta herdada do Horizon.
 - [Planejamento](planejamento/plano-desenvolvimento.md): fases, critérios e pendências de entrega.
