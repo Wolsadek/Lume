@@ -4,22 +4,79 @@ Radar de oportunidades para estudantes: reúne resultados de fontes selecionadas
 
 A visão do produto e a pesquisa sobre fontes estão em [docs/produto/visao-e-fontes.md](docs/produto/visao-e-fontes.md), e as fases e os critérios de entrega em [docs/planejamento/plano-desenvolvimento.md](docs/planejamento/plano-desenvolvimento.md). A [proposta anterior do Horizon](docs/arquitetura/horizon-proposta.md) registra o contexto histórico; a arquitetura atual do Lume está descrita abaixo. O [índice de documentação](docs/README.md) reúne os demais materiais.
 
-## Como executar
+## Como executar o projeto completo
 
-Pré-requisitos: Docker e Docker Compose. Copie `.env.example` para `.env` e ajuste os valores locais. Execute:
+### 1. Preparar o ambiente
+
+Instale o Docker e o Docker Compose e inicie o Docker Desktop ou o serviço Docker. No terminal, confira que `docker --version` e `docker compose version` funcionam. Não é necessário instalar Node.js nem PostgreSQL na máquina para rodar pelo Compose.
+
+Clone o repositório privado (é preciso ter acesso e autenticação no GitHub) e entre na pasta:
+
+```sh
+git clone https://github.com/Wolsadek/Lume.git
+cd Lume
+```
+
+Crie o arquivo de configuração local a partir do exemplo:
 
 ```sh
 cp .env.example .env
-docker compose up --build
 ```
 
-Se a instalação usar o executável separado, use `docker-compose` no lugar de `docker compose`.
+No Windows PowerShell, use `Copy-Item .env.example .env`. Os valores do exemplo são para desenvolvimento local. `POSTGRES_PASSWORD` configura o banco; `INTERNAL_API_TOKEN`, a comunicação entre a API e o coletor; e `GRAFANA_PASSWORD`, a senha inicial do Grafana. O Ollama é opcional e é explicado abaixo. O `.env` não deve ser enviado ao Git.
 
-- App: http://localhost:3000
-- Grafana: http://localhost:3001 — usuário `admin`, senha definida em `GRAFANA_PASSWORD`.
-- Prometheus: http://localhost:9090
+### 2. Subir todos os serviços
 
-Os serviços são publicados somente em localhost. As credenciais do exemplo são apenas para desenvolvimento; não publique esta configuração. O esquema é inicializado quando o volume do PostgreSQL é criado. O comando `docker compose down` para os contêineres preservando os volumes.
+Na raiz do projeto, execute:
+
+```sh
+docker compose up -d --build
+docker compose ps
+```
+
+O primeiro comando constrói as imagens da aplicação e inicia todos os seis serviços em segundo plano. O primeiro uso pode demorar para baixar imagens e dependências. O segundo mostra o estado de cada contêiner; PostgreSQL e Redis precisam ficar `healthy`. Se a instalação usar o executável separado, substitua `docker compose` por `docker-compose` nos comandos desta seção.
+
+| Serviço | Função | Como acessar |
+| --- | --- | --- |
+| `web` | Interface e API do Lume | [localhost:3000](http://localhost:3000) |
+| `worker` | Processa as buscas de oportunidades | Executa em segundo plano; veja os logs abaixo. |
+| `postgres` | Guarda oportunidades e execuções | Acessível apenas pela rede interna do Compose. |
+| `redis` | Mantém a fila de tarefas do BullMQ | Acessível apenas pela rede interna do Compose. |
+| `prometheus` | Coleta as métricas da aplicação | [localhost:9090](http://localhost:9090) |
+| `grafana` | Exibe o dashboard **Lume — Coletas** | [localhost:3001](http://localhost:3001); usuário `admin` e senha `GRAFANA_PASSWORD` do `.env` (no exemplo, `lume_local`). |
+
+As portas web, Grafana e Prometheus são publicadas apenas em localhost; elas precisam estar livres. O Grafana usa a senha inicial na criação do volume: mudar `GRAFANA_PASSWORD` depois não redefine automaticamente uma senha já armazenada.
+
+### 3. Fazer a primeira busca
+
+1. Abra o Lume e, no fim da página, expanda **Sobre as fontes e atualizações**.
+2. Escolha **Demonstração** e clique em **Atualizar oportunidades**. O worker processa a fila e dois exemplos fictícios aparecem no catálogo.
+3. Para consultar oportunidades reais, selecione **HackHQ** e atualize novamente. Essa fonte depende de rede, formato e disponibilidade de terceiros; confirme status, elegibilidade, bolsas e prazo no organizador. A data do evento não é prazo de inscrição.
+
+A coleta atual é manual, não agendada. O catálogo lista até 200 oportunidades. A análise de currículo requer o Ollama separado; o restante da aplicação funciona sem ele.
+
+### Comandos úteis
+
+```sh
+# Ver o estado de todos os serviços
+docker compose ps
+
+# Acompanhar logs da aplicação e do coletor (Ctrl+C para sair)
+docker compose logs -f web worker
+
+# Reiniciar um serviço
+docker compose restart worker
+
+# Parar o ambiente preservando os dados nos volumes
+docker compose down
+
+# Subir novamente depois de parar
+docker compose up -d
+```
+
+Após atualizar o código, use `docker compose up -d --build` novamente. Os dados do PostgreSQL, do Redis e do Grafana ficam em volumes; `docker compose down` os preserva. O esquema do PostgreSQL é inicializado quando o volume é criado. O comando `docker compose down -v` também apaga esses volumes e seus dados.
+
+Se algum serviço não subir, confira `docker compose ps` e `docker compose logs NOME_DO_SERVIÇO`; verifique também se o Docker está iniciado e se as portas 3000, 3001 e 9090 não estão ocupadas.
 
 Na seção **Sobre as fontes e atualizações** da interface, escolha **Demonstração** para dados fictícios ou **HackHQ** para consultar a fonte pública. A fonte real depende de rede, formato e disponibilidade de terceiros; status, elegibilidade, bolsas e prazo devem ser conferidos no organizador. A data do evento não é data limite de inscrição. A coleta atual é manual, não agendada. A lista traz até 200 oportunidades.
 
@@ -86,4 +143,7 @@ knowledge/  base histórica migrada do Horizon
 ### Análise opcional de currículo
 
 A interface aceita PDF com texto selecionável ou TXT (até 3 MB). Depois do consentimento, o serviço extrai o texto em memória e o envia ao servidor Ollama configurado por `OLLAMA_BASE_URL` e `OLLAMA_MODEL`; o Lume não salva o arquivo nem o texto no catálogo. É preciso instalar o Ollama e baixar o modelo escolhido. O endereço padrão no Compose acessa o computador hospedeiro; no Linux, o Ollama pode precisar aceitar conexões da rede Docker. Consulte a configuração do Ollama e restrinja o acesso à rede local. Se a URL apontar a outro servidor, o texto será enviado para esse servidor. PDFs digitalizados sem texto não são suportados. A análise depende do modelo instalado e pode cometer erros; não foi validada com modelo real neste ambiente.
+
+Por exemplo, com o Ollama instalado no computador hospedeiro, baixe o modelo padrão com `ollama pull llama3.2` e mantenha o serviço Ollama em execução. Os valores `OLLAMA_BASE_URL` e `OLLAMA_MODEL` podem ser ajustados no `.env`; depois, recrie o serviço web com `docker compose up -d web`. A instalação e execução do modelo dependem dos recursos disponíveis na máquina.
+
 Fonte externa usada na prova de conceito: [HackHQ](https://github.com/Hack-HQ/hackhq). O repositório informa licença MIT; disponibilidade e informações das oportunidades devem ser conferidas para uso continuado.
