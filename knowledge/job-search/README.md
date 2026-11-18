@@ -4,6 +4,8 @@
 - [Plataformas, empresas e ferramentas](resources.json): links originais, destinos atuais e notas de verificação.
 - [Vagas](jobs.csv): modelo vazio para acompanhar resultados selecionados.
 
+Em 12/11/2026, Lorenzo também indicou o perfil [@otraineevagas](https://www.instagram.com/otraineevagas/) como curadoria de oportunidades. Ele foi acrescentado às referências; suas publicações e a viabilidade de acesso automatizado ainda não foram verificadas. As buscas JOIN, as plataformas, o LinkedIn e o repositório de assistente de entrevistas que ele reenviou já estavam preservados nos arquivos acima.
+
 ## Trilhas de pesquisa
 
 As consultas originais cobrem software/frontend/web, data/IA/automação e Alemanha/Europa. Estão preservadas, inclusive a busca principal ampla. Elas representam interesses, sem afirmar que Lorenzo domina todas as tecnologias citadas.
@@ -18,11 +20,15 @@ Ao selecionar uma vaga, registrar nível, região do remoto, países aceitos, re
 
 | Referência | Verificação nesta coleta |
 | --- | --- |
+| [JOIN](https://join.com/companies) | Fonte das consultas avançadas preservadas em [saved-searches.json](saved-searches.json). Local remoto e elegibilidade precisam ser conferidos em cada vaga. |
+| [@otraineevagas](https://www.instagram.com/otraineevagas/) | Indicado por Lorenzo como fonte de vagas; publicações e condições de acesso ainda não verificadas. |
 | [VanHack](https://vanhack.com/dashboard) | O dashboard redireciona para app.vanhack.com. O [site público](https://vanhack.com/) oferece Jobs e Move to Canada, com destaque para contratações sênior. Não foram validadas vagas de estágio ou disponibilidade de relocação para Lorenzo. |
 | [BairesDev](https://applicants.bairesdev.com/home) | Portal acessível como aplicação JavaScript; vagas e salários não foram conferidos. A comparação salarial nas mensagens permanece um relato compartilhado. |
 | [Nortal](https://nortal.com/) | [Página de carreira](https://careers.nortal.com/) acessível, com referência a LATAM. Condições dependem da vaga. |
 | [Nearsure](https://info.nearsure.com/techs) | Página antiga ainda abre, descreve desenvolvedores LATAM e tem chamada para seniors. O [rebranding para Nortal](https://nortal.com/news/news-library/nearsure-rebrands-to-nortal) foi confirmado oficialmente. Guardar a relação entre as marcas para evitar duplicação. |
 | [Leapfrog](https://leapfrog.works/) | Referência do workshop já confirmada; seus sinais precisam ser complementados pela leitura da vaga. |
+| [Assistente de entrevistas open source](https://github.com/Ornithopter-pilot/interview-coder-withoupaywall-opensource) | Referência compartilhada para pesquisa; não foi integrada ao Lume. |
+| [AI Job Search](https://github.com/ai-job-search-dev/ai-job-search) | Framework de busca e avaliação de vagas indicado por Lorenzo em 14/11/2026. Seu conector FreeHire é candidato a experimento; ainda não foi integrado nem avaliado com vagas para o perfil. |
 
 ## Pesquisa do LinkedIn
 
