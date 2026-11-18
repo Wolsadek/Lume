@@ -1,5 +1,7 @@
 # Plano de desenvolvimento — Lume
 
+> A evolução mais recente para o agente de vagas de tecnologia está registrada em [agente-vagas.md](agente-vagas.md). Este plano preserva o escopo e as pendências originais da disciplina; a conciliação com a equipe ainda está em aberto.
+
 Equipe: Lorenzo, outro Lorenzo e Eduardo. Atribuições individuais ainda precisam ser combinadas; não há RACI definitiva. Objetivo: construir e apresentar, em até 20 minutos, um radar de oportunidades para estudantes, com descoberta em fontes específicas e infraestrutura observável.
 
 ## Fase 1 — Fundamentos e migração (iniciada)

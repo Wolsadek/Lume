@@ -7,4 +7,4 @@ const redis = globalThis.lumeRedis || new IORedis(process.env.REDIS_URL || 'redi
 redis.on('error', () => {});
 const queue = globalThis.lumeQueue || new Queue('collections', { connection: redis });
 if (process.env.NODE_ENV !== 'production') { globalThis.lumeRedis = redis; globalThis.lumeQueue = queue; }
-export { pool, queue };
+export { pool, queue, redis };

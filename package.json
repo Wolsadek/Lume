@@ -8,6 +8,6 @@
     "dev": "npm run dev -w lume-web",
     "build": "npm run build -w lume-web",
     "worker": "npm run start -w lume-worker",
-    "test": "node --test apps/worker/test/*.test.mjs"
+    "test": "node --test apps/worker/test/*.test.mjs apps/web/test/*.test.mjs"
   }
 }

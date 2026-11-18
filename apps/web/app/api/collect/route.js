@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 export async function POST(request) {
   try {
     const { source } = await request.json();
-    if (!['demo', 'hackhq'].includes(source)) return Response.json({ error: 'Fonte inválida' }, { status: 400 });
+    if (!['demo', 'hackhq', 'freehire'].includes(source)) return Response.json({ error: 'Fonte inválida' }, { status: 400 });
     const id = randomUUID();
     await pool.query('INSERT INTO executions(id, source, status) VALUES ($1,$2,$3)', [id, source, 'queued']);
     try { await queue.add('collect', { id, source }, { jobId: id, attempts: 3, backoff: { type: 'exponential', delay: 3000 }, removeOnComplete: 100, removeOnFail: 100 }); }

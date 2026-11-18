@@ -3,6 +3,20 @@
   "verification_scope": "Acesso as paginas e conteudo publico; sem login, candidatura ou verificacao de salarios.",
   "resources": [
     {
+      "name": "AI Job Search",
+      "url": "https://github.com/ai-job-search-dev/ai-job-search",
+      "kind": "job_search_framework",
+      "added_at": "2026-11-14",
+      "assessment": "Framework MIT baseado em Claude Code, compartilhado por Lorenzo. Inclui busca em portais e avaliacao de vagas; o conector FreeHire e candidato a teste para vagas de tecnologia. A integracao ao Lume, a qualidade dos resultados e as condicoes de uso de cada fonte ainda nao foram validadas."
+    },
+    {
+      "name": "O Trainee Vagas",
+      "url": "https://www.instagram.com/otraineevagas/",
+      "kind": "social_curator",
+      "added_at": "2026-11-12",
+      "assessment": "Perfil compartilhado por Lorenzo como referencia de boas oportunidades. Conteudo, acesso automatizado e condicoes de uso ainda nao foram verificados; conferir a vaga e a inscricao na fonte original."
+    },
+    {
       "name": "JOIN",
       "url": "https://join.com/companies",
       "kind": "job_source",
