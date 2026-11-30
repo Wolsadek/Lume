@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecionando…</title>
+    <script>
+      // GitHub Pages serve esta página para rotas internas, como /s/lume-trabalho/presenter.
+      // Recarregamos a aplicação estática e preservamos a rota para o React Router renderizar.
+      (() => {
+        const destination = window.location.pathname + window.location.search + window.location.hash;
+
+        fetch('/Lume/')
+          .then((response) => response.text())
+          .then((app) => {
+            window.history.replaceState(null, '', destination);
+            document.open();
+            document.write(app);
+            document.close();
+          });
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
