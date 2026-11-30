@@ -31,6 +31,8 @@ jobs:
         working-directory: apresentacao-lume
       - run: npm run build
         working-directory: apresentacao-lume
+      - name: Preserve client-side routes on GitHub Pages
+        run: cp apresentacao-lume/public/404.html apresentacao-lume/dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apresentacao-lume/dist
