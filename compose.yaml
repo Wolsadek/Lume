@@ -31,7 +31,7 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:-lume_local}
     volumes:
       - ./infra/postgres:/migrations:ro
-    command: ["sh", "-c", "psql -v ON_ERROR_STOP=1 -h postgres -U lume -d lume -f /migrations/002-jobs.sql -f /migrations/003-tracking.sql -f /migrations/004-accounts.sql -f /migrations/005-chat.sql -f /migrations/006-notifications.sql -f /migrations/007-digest-delivery.sql"]
+    command: ["sh", "-c", "psql -v ON_ERROR_STOP=1 -h postgres -U lume -d lume -f /migrations/002-jobs.sql -f /migrations/003-tracking.sql -f /migrations/004-accounts.sql -f /migrations/005-chat.sql -f /migrations/006-notifications.sql -f /migrations/007-digest-delivery.sql -f /migrations/008-google-auth.sql"]
     depends_on:
       postgres: {condition: service_healthy}
     restart: "no"
@@ -46,6 +46,9 @@ services:
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
       SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      APP_URL: ${APP_URL:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports: ["127.0.0.1:${LUME_WEB_PORT:-3000}:3000"]

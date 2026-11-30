@@ -17,11 +17,16 @@ export async function hashPassword(password) {
   return `${salt}:${(await scrypt(password, salt, 64)).toString('hex')}`;
 }
 export async function verifyPassword(password, stored) {
+  if (typeof stored !== 'string') return false;
   const [salt, digest] = stored.split(':');
   if (!salt || !/^[a-f0-9]{128}$/.test(digest || '')) return false;
   const expected = Buffer.from(digest, 'hex');
   const actual = await scrypt(password, salt, expected.length);
   return timingSafeEqual(expected, actual);
+}
+export function configuredGoogle() { return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET); }
+export function cookie(name, value, maxAge, httpOnly = true) {
+  return `${name}=${value}; Path=/;${httpOnly ? ' HttpOnly;' : ''} SameSite=Lax; Max-Age=${maxAge}${process.env.SESSION_COOKIE_SECURE === 'true' ? '; Secure' : ''}`;
 }
 export async function sessionUser(request) {
   const cookie = request.headers.get('cookie') || '';

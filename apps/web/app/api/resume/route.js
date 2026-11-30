@@ -1,9 +1,11 @@
 import pdf from 'pdf-parse/lib/pdf-parse.js';
+import { sessionUser } from '../../../lib/auth';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const MAX_BYTES = 3 * 1024 * 1024;
 export async function POST(request) {
  try {
+  if (!(await sessionUser(request))) return Response.json({error:'Entre na sua conta para analisar o currículo.'},{status:401});
   if (Number(request.headers.get('content-length') || 0) > MAX_BYTES + 100_000) return Response.json({error:'O arquivo deve ter no máximo 3 MB.'},{status:413});
   const form = await request.formData();
   if (form.get('consent') !== 'yes') return Response.json({error:'Confirme que deseja enviar o currículo para análise.'},{status:400});
