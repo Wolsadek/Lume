@@ -1,0 +1,13 @@
+worker-1  | 
+worker-1  | > lume-worker@0.1.0 start
+worker-1  | > node index.mjs
+worker-1  | 
+web-1     | 
+web-1     | > lume-web@0.1.0 start
+web-1     | > next start
+web-1     | 
+web-1     | ▲ Next.js 16.4.6
+web-1     | - Local:         http://localhost:3000
+web-1     | - Network:       http://172.20.0.4:3000
+web-1     | ✓ Ready in 272ms
+web-1     | ✓ Running next.config.mjs took 23ms

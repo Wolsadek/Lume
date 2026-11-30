@@ -1,0 +1,9 @@
+# Não envie terraform.tfvars ao Git.
+compartment_ocid     = "ocid1.compartment.oc1..example"
+region               = "sa-saopaulo-1"
+availability_domain  = "kIdk:SA-SAOPAULO-1-AD-1"
+image_ocid           = "ocid1.image.oc1.sa-saopaulo-1.example"
+ssh_public_key       = "ssh-ed25519 AAAA... equipe@lume"
+admin_cidr           = "SEU_IP_PUBLICO/32"
+instance_ocpus       = 1
+instance_memory_gbs  = 6

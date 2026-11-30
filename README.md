@@ -4,6 +4,8 @@ Radar de oportunidades para estudantes: reúne resultados de fontes selecionadas
 
 A visão do produto e a pesquisa sobre fontes estão em [docs/produto/visao-e-fontes.md](docs/produto/visao-e-fontes.md), e as fases e os critérios de entrega em [docs/planejamento/plano-desenvolvimento.md](docs/planejamento/plano-desenvolvimento.md). A [arquitetura atual](docs/arquitetura/README.md) reúne o diagrama, os componentes, os fluxos e as limitações. O [índice de documentação](docs/README.md) reúne os demais materiais.
 
+Para a entrega acadêmica, consulte também o [RACI do grupo](docs/team/raci.md), o [Terraform para Oracle Cloud](infra/terraform/README.md) e as [evidências de demonstração](docs/evidencias/README.md).
+
 ## Como executar o projeto completo
 
 ### 1. Preparar o ambiente
