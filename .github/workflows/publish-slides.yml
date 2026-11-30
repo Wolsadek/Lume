@@ -1,4 +1,4 @@
-name: Publicar apresentação
+name: Publicar apresentação # GitHub Pages
 
 on:
   push:
