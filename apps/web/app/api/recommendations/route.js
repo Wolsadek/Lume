@@ -2,34 +2,16 @@ import { pool } from '../../../lib/server';
 import { sessionUser } from '../../../lib/auth';
 
 export const dynamic = 'force-dynamic';
-
-const haystack = job => `${job.title || ''} ${job.company || ''} ${job.location || ''}`.toLowerCase();
-export async function GET(request) {
-  try {
-    const user = await sessionUser(request);
-    if (!user) return Response.json({error:'Entre na sua conta.'}, {status:401});
-    const [profileResult, jobsResult, feedbackResult] = await Promise.all([
-      pool.query('SELECT preferences FROM user_profiles WHERE user_id=$1',[user.id]),
-      pool.query('SELECT * FROM jobs WHERE closed_at IS NULL ORDER BY posted_at DESC NULLS LAST, last_checked_at DESC LIMIT 200'),
-      pool.query('SELECT j.title,j.company,f.sentiment FROM job_feedback f JOIN jobs j ON j.id=f.job_id WHERE f.user_id=$1',[user.id])
-    ]);
-    const profile = profileResult.rows[0]?.preferences || {};
-    const targets = Array.isArray(profile.targets) ? profile.targets : [];
-    const modes = Array.isArray(profile.jobModes) ? profile.jobModes : [];
-    const seniorities = Array.isArray(profile.seniorities) ? profile.seniorities : [];
-    const likedCompanies = new Set(feedbackResult.rows.filter(f => f.sentiment === 'liked' && f.company).map(f => f.company.toLowerCase()));
-    const disliked = feedbackResult.rows.filter(f => f.sentiment === 'disliked').map(f => `${f.title || ''} ${f.company || ''}`.toLowerCase());
-    const recommendations = jobsResult.rows.map(job => {
-      let score = 0; const reasons = [];
-      const text = haystack(job);
-      const matches = targets.filter(target => text.includes(target));
-      if (matches.length) { score += Math.min(matches.length, 2) * 5; reasons.push(`combina com: ${matches.join(', ')}`); }
-      if (modes.includes(job.work_mode)) { score += 2; reasons.push(`modalidade ${job.work_mode === 'remote' ? 'remota' : job.work_mode === 'hybrid' ? 'híbrida' : 'presencial'}`); }
-      if (seniorities.includes(job.seniority)) { score += 2; reasons.push(`nível ${job.seniority === 'intern' ? 'estágio' : 'júnior'}`); }
-      if (job.company && likedCompanies.has(job.company.toLowerCase())) { score += 1; reasons.push('empresa parecida com uma que você curtiu'); }
-      if (disliked.some(value => value && text.includes(value))) score -= 4;
-      return {...job,score,reasons};
-    }).filter(job => job.score > 0).sort((a,b) => b.score - a.score || String(b.posted_at || '').localeCompare(String(a.posted_at || ''))).slice(0,12);
-    return Response.json({recommendations, configured:Boolean(targets.length || modes.length || seniorities.length)}, {headers:{'Cache-Control':'no-store'}});
-  } catch (e) { console.error('recommendations', e.message); return Response.json({error:'Recomendações indisponíveis.'},{status:503}); }
+const text = item => `${item.title||''} ${item.company||item.organizer||''} ${item.location||''} ${item.format||''}`.toLowerCase();
+const sourceLabel={hackhq:'hackathons',demo:'novas experiências'};
+function scoreItem(item,type,profile,signals,feedback){
+  const signal=signals.get(`${type}:${item.id}`), value=text(item); if(signal==='dismissed')return null;
+  let score=0,reasons=[]; const targets=profile.targets||[],modes=profile.jobModes||[],levels=profile.seniorities||[],goals=profile.goals||[];
+  const matches=targets.filter(target=>value.includes(target)); if(matches.length){score+=Math.min(matches.length,2)*5;reasons.push(`combina com ${matches.join(', ')}`)}
+  if(type==='job'){if(modes.includes(item.work_mode)){score+=2;reasons.push(item.work_mode==='remote'?'tem modalidade remota':`modalidade ${item.work_mode}`)}if(levels.includes(item.seniority)){score+=2;reasons.push(item.seniority==='intern'?'tem foco em estágio':'tem foco júnior')}const legacy=feedback.get(item.id);if(legacy==='liked'){score+=2;reasons.push('você curtiu uma vaga parecida')}if(legacy==='disliked')score-=4;}
+  else {if(goals.includes('hackathons')&&item.source==='hackhq'){score+=3;reasons.push('você marcou hackathons')}if(goals.includes('events')&&/evento|conference|summit|meetup/i.test(value)){score+=3;reasons.push('você quer eventos')}if(profile.place==='online'&&/online|virtual/i.test(value)){score+=2;reasons.push('tem formato online')}if(profile.place==='internacional'&&item.location&&!/brasil|brazil/i.test(item.location)){score+=1;reasons.push('tem contexto internacional')}}
+  if(signal==='saved'){score+=7;reasons.unshift('você salvou esta descoberta')}if(signal==='interested'){score+=5;reasons.unshift('você disse que te interessa')}
+  if(!score&&Object.keys(profile).length===0)return {...item,reasons:[sourceLabel[item.source]||'uma descoberta recente'],score:1,signal};
+  return score>0?{...item,reasons:reasons.length?reasons:['uma descoberta recente'],score,signal}:null;
 }
+export async function GET(request){try{const user=await sessionUser(request);if(!user)return Response.json({error:'Entre na sua conta.'},{status:401});const [profileResult,jobsResult,opportunitiesResult,signalsResult,feedbackResult]=await Promise.all([pool.query('SELECT preferences FROM user_profiles WHERE user_id=$1',[user.id]),pool.query('SELECT * FROM jobs WHERE closed_at IS NULL ORDER BY posted_at DESC NULLS LAST,last_checked_at DESC LIMIT 200'),pool.query('SELECT * FROM opportunities ORDER BY last_checked_at DESC LIMIT 200'),pool.query('SELECT item_type,item_id,state FROM user_item_signals WHERE user_id=$1',[user.id]),pool.query('SELECT job_id,sentiment FROM job_feedback WHERE user_id=$1',[user.id])]);const profile=profileResult.rows[0]?.preferences||{};const signals=new Map(signalsResult.rows.map(row=>[`${row.item_type}:${row.item_id}`,row.state]));const feedback=new Map(feedbackResult.rows.map(row=>[row.job_id,row.sentiment]));const jobs=jobsResult.rows.map(item=>scoreItem(item,'job',profile,signals,feedback)).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,8);const opportunities=opportunitiesResult.rows.map(item=>scoreItem(item,'opportunity',profile,signals,feedback)).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,8);return Response.json({jobs,opportunities,configured:Boolean((profile.goals||[]).length||(profile.targets||[]).length||(profile.jobModes||[]).length||(profile.seniorities||[]).length),signals:signalsResult.rows},{headers:{'Cache-Control':'no-store'}})}catch(error){console.error('recommendations',error.message);return Response.json({error:'Recomendações indisponíveis.'},{status:503})}}

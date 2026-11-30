@@ -6,8 +6,8 @@ export async function GET(request) {
   try {
     const user = await sessionUser(request);
     if (!user) return Response.json({error:'Entre na sua conta.'}, {status:401});
-    const result = await pool.query('SELECT preferences FROM user_profiles WHERE user_id=$1', [user.id]);
-    return Response.json({profile:result.rows[0]?.preferences || null}, {headers:{'Cache-Control':'no-store'}});
+    const result = await pool.query('SELECT p.preferences,u.onboarding_completed_at FROM app_users u LEFT JOIN user_profiles p ON p.user_id=u.id WHERE u.id=$1', [user.id]);
+    return Response.json({profile:result.rows[0]?.preferences || null,onboardingComplete:Boolean(result.rows[0]?.onboarding_completed_at)}, {headers:{'Cache-Control':'no-store'}});
   } catch (e) { console.error('profile',e.message); return Response.json({error:'Serviço indisponível.'}, {status:503}); }
 }
 export async function POST(request) {
@@ -28,6 +28,7 @@ export async function POST(request) {
     if (targets.length > 12 || targets.some(value => value.length > 80) || jobModes.some(value => !modes.includes(value)) || seniorities.some(value => !levels.includes(value))) return Response.json({error:'Preferências de vagas inválidas.'}, {status:400});
     const value = {goals:[...new Set(profile.goals)],place:profile.place,stage:profile.stage,targets,jobModes,seniorities};
     await pool.query('INSERT INTO user_profiles(user_id,preferences) VALUES($1,$2) ON CONFLICT(user_id) DO UPDATE SET preferences=EXCLUDED.preferences,updated_at=now()', [user.id,JSON.stringify(value)]);
+    await pool.query('UPDATE app_users SET onboarding_completed_at=COALESCE(onboarding_completed_at,now()) WHERE id=$1',[user.id]);
     return Response.json({profile:value});
   } catch (e) { console.error('profile',e.message); return Response.json({error:'Não foi possível salvar as preferências.'}, {status:503}); }
 }

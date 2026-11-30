@@ -31,7 +31,7 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:-lume_local}
     volumes:
       - ./infra/postgres:/migrations:ro
-    command: ["sh", "-c", "psql -v ON_ERROR_STOP=1 -h postgres -U lume -d lume -f /migrations/002-jobs.sql -f /migrations/003-tracking.sql -f /migrations/004-accounts.sql -f /migrations/005-chat.sql -f /migrations/006-notifications.sql -f /migrations/007-digest-delivery.sql -f /migrations/008-google-auth.sql"]
+    command: ["sh", "-c", "psql -v ON_ERROR_STOP=1 -h postgres -U lume -d lume -f /migrations/002-jobs.sql -f /migrations/003-tracking.sql -f /migrations/004-accounts.sql -f /migrations/005-chat.sql -f /migrations/006-notifications.sql -f /migrations/007-digest-delivery.sql -f /migrations/008-google-auth.sql -f /migrations/009-personalization.sql"]
     depends_on:
       postgres: {condition: service_healthy}
     restart: "no"
